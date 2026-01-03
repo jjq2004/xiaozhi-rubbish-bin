@@ -21,6 +21,10 @@
 #endif
 
 #include "mytask.h"
+#include "bin1.h"
+#include "bin2.h"
+#include "bin3.h"
+#include "bin4.h"
 
 #define TAG "CompactWifiBoard"
 
@@ -155,8 +159,11 @@ private:
     // 物联网初始化，逐步迁移到 MCP 协议
     void InitializeTools()
     {
-        static LampController lamp(LAMP_GPIO);
-        static Green_Lamp mytask(GPIO_NUM_17);
+        static Green_Lamp lamp(LAMP_GPIO);
+        static kehuishou_bin bin1(BIN1_GPIO);
+        static youhai_bin bin2(BIN2_GPIO);
+        static chuyu_bin bin3(BIN3_GPIO);
+        static qita_bin bin4(BIN4_GPIO);
     }
 
 public:

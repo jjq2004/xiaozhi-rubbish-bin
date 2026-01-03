@@ -43,5 +43,9 @@
 
 // A MCP Test: Control a lamp
 #define LAMP_GPIO GPIO_NUM_18
+#define BIN1_GPIO GPIO_NUM_10
+#define BIN2_GPIO GPIO_NUM_11
+#define BIN3_GPIO GPIO_NUM_12
+#define BIN4_GPIO GPIO_NUM_13
 
 #endif // _BOARD_CONFIG_H_
