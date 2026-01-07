@@ -1,6 +1,7 @@
 #include "mcp_server.h"
 #include <esp_log.h>
 #include <driver/gpio.h>
+#include "config.h"
 
 #define TAG "有害垃圾桶事件："
 
@@ -12,7 +13,7 @@ private:
 
 public:
     explicit youhai_bin(gpio_num_t gpio_num) : gpio_num_(gpio_num)
-    {
+    {gpio_input_enable(BIN2_IN); // 启用 GPIO 输入功能
         gpio_config_t cfg = {
             .pin_bit_mask = (1ULL << gpio_num_),
             .mode = GPIO_MODE_OUTPUT,
@@ -28,7 +29,7 @@ public:
         auto &server = McpServer::GetInstance();
         server.AddTool("有害垃圾桶.获取开关状态", "返回有害垃圾桶的开/关状态", // 工具名称   , 工具描述
                        PropertyList(), [this](const PropertyList &)
-                       {
+                       {power_ = gpio_get_level(BIN2_IN); // 读取 GPIO 输入电平
                            ESP_LOGW(TAG, "获取到了有害垃圾桶的当前状态，当前状态为%s", power_ ? "开" : "关");                             // 日志记录
                            return power_ ? "{\"有害垃圾桶状态：\":有害垃圾桶是开着的！}" : "{\"有害垃圾桶状态：\":有害垃圾桶是关着的！}"; // 返回状态
                        });

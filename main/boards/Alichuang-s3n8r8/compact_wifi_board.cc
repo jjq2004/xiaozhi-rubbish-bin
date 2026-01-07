@@ -159,7 +159,7 @@ private:
     // 物联网初始化，逐步迁移到 MCP 协议
     void InitializeTools()
     {
-        static Green_Lamp lamp(LAMP_GPIO);
+        // static Green_Lamp lamp(LAMP_GPIO);
         static kehuishou_bin bin1(BIN1_GPIO);
         static youhai_bin bin2(BIN2_GPIO);
         static chuyu_bin bin3(BIN3_GPIO);

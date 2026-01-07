@@ -48,4 +48,9 @@
 #define BIN3_GPIO GPIO_NUM_12
 #define BIN4_GPIO GPIO_NUM_13
 
+#define BIN1_IN GPIO_NUM_1
+#define BIN2_IN GPIO_NUM_2
+#define BIN3_IN GPIO_NUM_3
+#define BIN4_IN GPIO_NUM_8
+    
 #endif // _BOARD_CONFIG_H_
